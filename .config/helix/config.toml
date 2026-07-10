@@ -1,0 +1,10 @@
+theme = "nord" # 设置主题
+
+[editor]
+line-number = "relative" # 设置行数显示未相对
+mouse = true # 允许使用鼠标
+
+# 高亮显示
+cursorline = true # 高亮显示光标所在行
+cursorcolumn = false # 高亮显示光标所在列
+

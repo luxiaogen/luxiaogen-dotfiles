@@ -432,3 +432,7 @@ run = ['layout floating']
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome.app.bcmmjkglicliekcndffbfgcfopnidllp'
 run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'org.b3log.siyuan'
+run = ['layout floating']

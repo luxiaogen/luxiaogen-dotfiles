@@ -1,0 +1,202 @@
+#!/bin/bash
+
+# ============================================================
+# SketchyBar 完整配置 v2
+# 左侧：AeroSpace 工作区（编号 + 窗口 app 图标）
+# 右侧：复刻原生菜单栏
+# ============================================================
+
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+ITEMS_DIR="$HOME/.config/sketchybar/items"
+
+# ── 1. Bar 外观 ──
+# 原生菜单栏已隐藏（_HIHideMenuBar=true），SketchyBar 独占顶部
+sketchybar --bar height=28 \
+                 position=top \
+                 sticky=on \
+                 padding_left=10 \
+                 padding_right=10 \
+                 color=0xDD1A1A2E \
+                 border_color=0x00000000 \
+                 y_offset=0 \
+                 margin=0 \
+                 blur_radius=0 \
+                 topmost=on
+
+# ── 2. 默认组件样式 ──
+sketchybar --default icon.font="Hack Nerd Font:Bold:13.0" \
+                     label.font="SF Pro:Semibold:11.0" \
+                     icon.color=0xffe0e0e0 \
+                     label.color=0xffe0e0e0 \
+                     label.padding_left=3 \
+                     label.padding_right=3 \
+                     icon.padding_left=3 \
+                     icon.padding_right=3 \
+                     background.corner_radius=5 \
+                     background.height=20 \
+                     background.color=0x00000000 \
+                     alias.background.drawing=off \
+                     popup.background.color=0xee1a1a2e \
+                     popup.background.corner_radius=8 \
+                     popup.background.border_width=1 \
+                     popup.background.border_color=0x33ffffff \
+                     popup.blur_radius=20
+
+# ── 3. 左侧：AeroSpace 工作区 ──
+source "$ITEMS_DIR/spaces.sh"
+
+# 聚焦窗口标题
+sketchybar --add item window_title left \
+           --set window_title \
+                 icon.drawing=off \
+                 label.color=0xccffffff \
+                 label.font="SF Pro:Regular:11.0" \
+                 label.max_chars=40 \
+                 label.padding_left=8 \
+                 script="$PLUGIN_DIR/window_title.sh" \
+           --subscribe window_title aerospace_workspace_change front_app_switched
+
+# ── 4. 右侧组件 ──
+# 注意：SketchyBar 右侧项目按添加顺序 从左→右 排列
+# 所以先添加的项目会出现在左边，后添加的出现在右边
+# 期望顺序（左→右）：微信 | IP | 显示器 | 宠物 | CPU猫 | 剪贴板 | 翻译 | VPN | 电池 | 音量 | 日期 | 时间 | 控制中心
+
+# 4.1 微信（最左）
+sketchybar --add item wechat right \
+           --set wechat icon.drawing=off \
+                        label.drawing=off \
+                        width=30 \
+                        padding_left=2 \
+                        padding_right=2 \
+                        script="$PLUGIN_DIR/wechat.sh" \
+                        update_freq=5 \
+                        click_script="open -a 'WeChat'" \
+           --subscribe wechat front_app_switched aerospace_workspace_change system_woke
+
+# 4.2 IP 地址
+sketchybar --add item ip_addr right \
+           --set ip_addr icon="󰩟" \
+                         icon.font="Hack Nerd Font:Bold:12.0" \
+                         icon.color=0xff909090 \
+                         label.font="SF Pro:Regular:10.0" \
+                         label.color=0xffb0b0b0 \
+                         padding_left=2 \
+                         padding_right=4 \
+                         update_freq=30 \
+                         script="$PLUGIN_DIR/ip_addr.sh"
+
+# 4.3 BetterDisplay（显示器管理）
+sketchybar --add item betterdisplay right \
+           --set betterdisplay icon="󰍹" \
+                               icon.font="Hack Nerd Font:Bold:13.0" \
+                               icon.color=0xffe0e0e0 \
+                               label.drawing=off \
+                               padding_left=3 \
+                               padding_right=3 \
+                               click_script="open -a 'BetterDisplay'"
+
+# 4.4 FocusPet（桌面宠物）
+sketchybar --add item focuspet right \
+           --set focuspet icon="󰄛" \
+                          icon.font="Hack Nerd Font:Bold:13.0" \
+                          icon.color=0xffe0e0e0 \
+                          label.drawing=off \
+                          padding_left=3 \
+                          padding_right=3 \
+                          script="$PLUGIN_DIR/focuspet.sh" \
+                          update_freq=5 \
+                          click_script="open -a 'FocusPet' 2>/dev/null; open -b 'dev.luxiaogen.FocusPet' 2>/dev/null; true"
+
+# 4.5 RunCat（CPU 使用率）
+sketchybar --add item runcat right \
+           --set runcat icon="󰀠" \
+                        icon.font="Hack Nerd Font:Bold:13.0" \
+                        label.font="SF Pro:Semibold:10.0" \
+                        label.color=0xffb0b0b0 \
+                        padding_left=3 \
+                        padding_right=4 \
+                        update_freq=3 \
+                        script="$PLUGIN_DIR/runcat.sh" \
+                        click_script="open -a 'RunCat'"
+
+# 4.6 Menuist（剪贴板）
+sketchybar --add item menuist right \
+           --set menuist icon="󰅍" \
+                         icon.font="Hack Nerd Font:Bold:13.0" \
+                         icon.color=0xffe0e0e0 \
+                         label.drawing=off \
+                         padding_left=3 \
+                         padding_right=3 \
+                         click_script="open -a 'Menuist'"
+
+# 4.7 Bob（翻译）
+sketchybar --add item bob right \
+           --set bob icon="󰗊" \
+                     icon.font="Hack Nerd Font:Bold:13.0" \
+                     icon.color=0xffe0e0e0 \
+                     label.drawing=off \
+                     padding_left=3 \
+                     padding_right=3 \
+                     script="$PLUGIN_DIR/bob.sh" \
+                     update_freq=10 \
+                     click_script="open -a 'Bob'"
+
+# 4.8 Shadowrocket（VPN）
+sketchybar --add item shadowrocket right \
+           --set shadowrocket icon="󰖂" \
+                              icon.font="Hack Nerd Font:Bold:13.0" \
+                              label.drawing=off \
+                              padding_left=3 \
+                              padding_right=4 \
+                              script="$PLUGIN_DIR/shadowrocket.sh" \
+                              update_freq=10 \
+                              click_script="open -a 'Shadowrocket'"
+
+# 4.9 电池
+sketchybar --add item battery right \
+           --set battery update_freq=15 \
+                         padding_left=2 \
+                         padding_right=3 \
+                         script="$PLUGIN_DIR/battery.sh"
+
+# 4.10 音量
+sketchybar --add item volume right \
+           --set volume script="$PLUGIN_DIR/volume.sh" \
+                        icon.font="Hack Nerd Font:Bold:13.0" \
+                        label.font="SF Pro:Regular:10.0" \
+                        padding_left=2 \
+                        padding_right=4 \
+           --subscribe volume volume_change
+
+# 4.11 日期
+sketchybar --add item date right \
+           --set date icon.drawing=off \
+                      label.font="SF Pro:Medium:11.0" \
+                      label.color=0xffffffff \
+                      background.drawing=on \
+                      background.color=0x33ffffff \
+                      background.corner_radius=5 \
+                      background.height=20 \
+                      background.padding_left=6 \
+                      background.padding_right=6 \
+                      padding_left=2 \
+                      padding_right=2 \
+                      update_freq=30 \
+                      script="$PLUGIN_DIR/date.sh"
+
+# 4.12 时间
+sketchybar --add item clock right \
+           --set clock icon.drawing=off \
+                       label.font="SF Pro:Medium:11.0" \
+                       label.color=0xffe0e0e0 \
+                       padding_left=2 \
+                       padding_right=4 \
+                       update_freq=1 \
+                       script="$PLUGIN_DIR/clock.sh"
+
+# 4.13 控制中心（最右，原生 alias）
+sketchybar --add alias "控制中心" right 2>/dev/null || \
+sketchybar --add alias "Control Center" right 2>/dev/null || true
+
+# ── 5. 刷新 ──
+sketchybar --update

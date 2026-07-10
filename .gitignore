@@ -1,0 +1,77 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor / tooling noise
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.claude/
+.codex/
+
+# Backups
+*.bak
+*.bak.*
+*.bak[0-9]
+*.bak[0-9].*
+*.backup
+*.backup.*
+*codex-backup*
+*.bk
+
+# Runtime / cache / logs
+*.log
+*.sock
+*.pid
+cache/
+**/cache/
+**/automatic_backups/
+node_modules/
+__pycache__/
+*.pyc
+
+# Large / binary vendor blobs (install separately if needed)
+**/zellij/plugins/*.wasm
+
+# Secrets & private app data (never commit)
+**/hosts.yml
+**/*cookie*
+**/*secret*
+**/*credential*
+**/*.key
+**/*.pem
+**/*.p12
+
+# Explicitly excluded tool data (kept local only)
+.config/clash/
+.config/com.vortex.helper/
+.config/gh/
+.config/filezilla/
+.config/siyuan/
+.config/raycast/
+.config/kilo/
+.config/opencode/
+.config/kaku/
+.config/iterm2/
+.config/herdr/
+.config/texstudio/
+.config/wireshark/
+.config/yarn/
+.config/configstore/
+.config/devin/
+.config/pdf2zh/
+.config/Codex++/
+.config/Microsoft*/
+.config/*_bak/
+.config/nvim.bak/
+.config/aerospace_bak/
+.config/kitty_bak/
+
+# Personal media in fastfetch (paths are machine-local)
+.config/fastfetch/avatar.jpg
+.config/fastfetch/avatar.png
+.config/fastfetch/avatar-pixel*.png

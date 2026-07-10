@@ -1,0 +1,9 @@
+[match]
+name = "VG2481-4K"
+displayId = 3
+
+[bar]
+enabled = false
+showLabels = false
+showFloatingWindows = false
+deduplicateAppIcons = false

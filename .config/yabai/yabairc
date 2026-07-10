@@ -1,0 +1,91 @@
+#!/usr/bin/env sh
+
+#
+# for this to work you must configure sudo such that
+# it will be able to run the command without password
+#
+# see this wiki page for information:
+#  - https://github.com/koekeishiya/yabai/wiki/Installing-yabai-(latest-release)#configure-scripting-addition
+sudo /opt/homebrew/bin/yabai --load-sa
+/opt/homebrew/bin/yabai -m signal --add event=dock_did_restart action="sudo /opt/homebrew/bin/yabai --load-sa"
+
+# global settings
+yabai -m config                                 \
+    external_bar                 off:40:0       \
+    menubar_opacity              1.0            \
+    mouse_follows_focus          off            \
+    focus_follows_mouse          off            \
+    display_arrangement_order    default        \
+    window_origin_display        default        \
+    window_placement             second_child   \
+    window_insertion_point       focused        \
+    window_zoom_persist          on             \
+    window_shadow                on             \
+    window_animation_duration    0.0            \
+    window_animation_easing      ease_out_circ  \
+    window_opacity_duration      0.0            \
+    active_window_opacity        1.0            \
+    normal_window_opacity        0.90           \
+    window_opacity               on            \
+    insert_feedback_color        0xffd75f5f     \
+    split_ratio                  0.50           \
+    split_type                   auto           \
+    auto_balance                 off            \
+    top_padding                  12             \
+    bottom_padding               12             \
+    left_padding                 12             \
+    right_padding                12             \
+    window_gap                   06             \
+    layout                       bsp            \
+    mouse_modifier               fn           \
+    mouse_action1                move           \
+    mouse_action2                resize         \
+    mouse_drop_action            swap
+
+# 浮动式窗口
+# yabai -m rule --add app="^(系统设置|System Preferences*)" manage=off layer=normal
+yabai -m rule --add app="^微信$" manage=off
+yabai -m rule --add app="^微信" manage=off
+yabai -m rule --add app="^系统偏好设置$" manage=off
+yabai -m rule --add app="^系统设置$" manage=off
+yabai -m rule --add app="^提醒事项$" manage=off
+yabai -m rule --add app="^关于本机$" manage=off
+yabai -m rule --add app="^QQ$" manage=off
+# yabai -m rule --add app="^Qwen$" manage=off
+yabai -m rule --add app="^豆包$" manage=off
+yabai -m rule --add app="^腾讯会议$" manage=off
+yabai -m rule --add app="^腾讯文档$" manage=off
+yabai -m rule --add app="^访达$" manage=off
+yabai -m rule --add app="^Yoink$" manage=off
+yabai -m rule --add app="^ToDesk$" manage=off
+yabai -m rule --add app="^网易云音乐$" manage=off
+yabai -m rule --add app="^UU远程$" manage=off
+yabai -m rule --add app="^夸克$" manage=off
+yabai -m rule --add app="^百度网盘$" manage=off
+yabai -m rule --add app="^归档实用工具$" manage=off
+yabai -m rule --add app="^Keka$" manage=off
+yabai -m rule --add app="^Tencent Lemon$" manage=off
+yabai -m rule --add app="^贝锐向日葵$" manage=off
+yabai -m rule --add app="^网易有道翻译$" manage=off
+yabai -m rule --add app="^ImageJ$" manage=off
+yabai -m rule --add app="^QSpace$" manage=off
+yabai -m rule --add app="^文档$" manage=off
+yabai -m rule --add app="^Ice$" manage=off
+yabai -m rule --add app="^Qwen$" manage=off
+yabai -m rule --add app="^OBS$" manage=off
+yabai -m rule --add app="^doc2x$" manage=off
+yabai -m rule --add app="^DockX$" manage=off
+yabai -m rule --add app="^Tomo$" manage=off
+yabai -m rule --add app="^活动监视器$" manage=off
+yabai -m rule --add app="^RustDesk$" manage=off
+yabai -m rule --add app="^iBar$" manage=off
+yabai -m rule --add app="^Clash Party$" manage=off
+yabai -m rule --add app="^Surge$" manage=off
+# 关闭窗口不透明度效果
+yabai -m config window_opacity off
+
+
+# yabai -m rule --add app="^(哔哩哔哩)$" title!="^(哔哩哔哩 \(゜-゜\)つロ 干杯~-bilibili)$" manage=off layer=above
+borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=7.0 &
+
+echo "yabai configuration loaded.."
