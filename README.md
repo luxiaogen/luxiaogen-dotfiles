@@ -117,7 +117,39 @@ Sub-docs already present in some tool folders:
 
 ---
 
-## What is intentionally excluded
+## Security policy
+
+This repo is **public**. Only non-secret configs belong here.
+
+### Never commit
+
+| Kind | Examples |
+| --- | --- |
+| API keys / tokens | `sk-…`, `ghp_…`, `OPENAI_API_KEY`, Claude/Codex tokens |
+| Auth files | `.env`, `hosts.yml`, cookies, OAuth JSON, `*.pem` / `*.key` |
+| Proxy / VPN | Clash subscriptions, Vortex configs, GeoIP DBs |
+| Credentials | FileZilla site manager, SSH private keys, password managers |
+| Local state | sockets, logs, `node_modules`, bookmarks with absolute paths |
+
+### What we already scrubbed / ignore
+
+- Broad secret patterns in [`.gitignore`](.gitignore) (`.env`, `*token*`, `*api*key*`, keys, cookies, …)
+- Excluded entire local-only trees (Clash, `gh`, FileZilla, Raycast, AI runtimes, …)
+- Removed personal absolute paths (`/Users/<name>/…`) from tracked configs; use `$HOME` or relative paths instead
+- Removed Yazi local `bookmark` file
+
+### Before every push (recommended)
+
+```bash
+# Quick secret pattern check on staged files
+git diff --cached -U0 | rg -i \
+  'sk-[a-zA-Z0-9]{10,}|ghp_[a-zA-Z0-9]{20,}|api[_-]?key|secret|password\s*=|BEGIN .*PRIVATE KEY' \
+  && echo '⚠️  possible secret — abort commit' || echo 'ok'
+```
+
+If a secret ever lands in history, **rotate the key immediately** and purge history (`git filter-repo` / BFG); deleting the file alone is not enough.
+
+### What is intentionally excluded
 
 These live under `~/.config` but are **not** tracked (see [`.gitignore`](.gitignore)):
 
@@ -133,6 +165,7 @@ These live under `~/.config` but are **not** tracked (see [`.gitignore`](.gitign
 | `*_bak/`, `*.bak*` | Local backups |
 | `zellij/plugins/*.wasm` | Large binary plugins (re-download as needed) |
 | personal avatar images in `fastfetch/` | Machine-local media |
+| `yazi/bookmark` | Machine-local paths |
 
 If you need a private companion repo for secrets, keep it separate and never mix credentials into this tree.
 

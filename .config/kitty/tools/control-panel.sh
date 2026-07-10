@@ -2,7 +2,7 @@
 
 set -u
 
-CONFIG_DIR="/Users/luxiaogen/.config/kitty"
+CONFIG_DIR="$HOME/.config/kitty"
 
 pick_editor() {
   if [[ -n "${EDITOR:-}" ]]; then

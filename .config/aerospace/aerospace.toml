@@ -277,7 +277,7 @@ if.app-id = 'com.carriez.rustdesk'
 # RustDesk's Flutter macOS window restore crashes on macOS 26.5 after invalid
 # remote desktop window geometry is restored. The guard disables AeroSpace while
 # RustDesk is running and continuously removes RustDesk's wm_* restore state.
-run = ['exec-and-forget /Users/luxiaogen/.local/bin/rustdesk-aerospace-guard']
+run = ['exec-and-forget $HOME/.local/bin/rustdesk-aerospace-guard']
 
 [[on-window-detected]]
 if.app-id = 'com.wudanwu.PingIsland'

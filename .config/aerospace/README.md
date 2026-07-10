@@ -1,6 +1,6 @@
 # AeroSpace 配置说明
 
-这份文档是根据当前的 [aerospace.toml](/Users/luxiaogen/.config/aerospace/aerospace.toml) 整理出来的使用说明。
+这份文档是根据当前的 [aerospace.toml](./aerospace.toml) 整理出来的使用说明。
 
 目标是用最通俗的方式，帮你快速看懂这套 AeroSpace 配置到底在做什么、平时该怎么用。
 
@@ -376,8 +376,8 @@
 
 当前相关文件在这里：
 
-- 主配置：[aerospace.toml](/Users/luxiaogen/.config/aerospace/aerospace.toml)
-- 说明文档：[README.md](/Users/luxiaogen/.config/aerospace/README.md)
+- 主配置：[aerospace.toml](./aerospace.toml)
+- 说明文档：[README.md](./README.md)
 
 ## 一句话总结
 

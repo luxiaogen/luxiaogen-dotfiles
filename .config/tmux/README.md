@@ -1,6 +1,6 @@
 # Tmux Shortcut README
 
-这份说明对应当前目录下的 [tmux.conf](/Users/luxiaogen/.config/tmux/tmux.conf) 配置，重点记录你自己定制过、或者你现在日常最常用的快捷键。
+这份说明对应当前目录下的 [tmux.conf](./tmux.conf) 配置，重点记录你自己定制过、或者你现在日常最常用的快捷键。
 
 ## 快速上手
 
@@ -50,9 +50,9 @@
 
 ## 配置文件位置
 
-- 主配置：[tmux.conf](/Users/luxiaogen/.config/tmux/tmux.conf)
-- 状态栏提示脚本：[scripts/status_shortcuts_hint.sh](/Users/luxiaogen/.config/tmux/scripts/status_shortcuts_hint.sh)
-- 迁移 window 到 session 的脚本：[scripts/move_window_to_session.sh](/Users/luxiaogen/.config/tmux/scripts/move_window_to_session.sh)
+- 主配置：[tmux.conf](./tmux.conf)
+- 状态栏提示脚本：[scripts/status_shortcuts_hint.sh](./scripts/status_shortcuts_hint.sh)
+- 迁移 window 到 session 的脚本：[scripts/move_window_to_session.sh](./scripts/move_window_to_session.sh)
 
 ## 应用改动
 
