@@ -1,5 +1,7 @@
 # luxiaogen-dotfiles
 
+**Language / 语言:** [English](README.md) | [简体中文](README.zh-CN.md)
+
 Personal macOS dotfiles from `~/.config`, curated for version control.
 
 This repository tracks **configuration only** (no secrets, no caches, no `node_modules`).  
